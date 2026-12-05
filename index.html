@@ -1,55 +1,285 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Чебурашка - Официальный сайт</title>
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Чебурашка - Официальный сайт</title>
+<style>
+/* ================== СТИЛИ ================== */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+
+body { background-color: #fffaf0; color: #4A2C17; }
+
+.emoji-img { width: 1em; height: 1em; vertical-align: -0.15em; display: inline-block; margin: 0 2px; }
+
+/* --- ГЛАВНЫЙ ЭКРАН --- */
+.hero {
+    position: relative;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 40px;
+}
+
+.top-nav {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+}
+
+.logo-area {
+    color: #fff;
+    font-weight: bold;
+    font-size: 18px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.nav-links { display: flex; gap: 20px; }
+.nav-links a { color: #fff; text-decoration: none; font-weight: bold; font-style: italic; text-shadow: 1px 1px 3px rgba(0,0,0,0.8); transition: color 0.3s; }
+.nav-links a:hover { color: #ff8c00; }
+
+.hero-text-block { position: absolute; top: 35%; left: 5%; z-index: 10; }
+
+.hero-title-img {
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    display: block;
+    margin-bottom: 15px;
+    filter: drop-shadow(5px 5px 15px rgba(0,0,0,0.6));
+    mix-blend-mode: multiply;
+}
+
+.hero-text-block p {
+    font-size: 20px;
+    color: #fff;
+    font-style: italic;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.9);
+    line-height: 1.4;
+}
+
+.btn-main {
+    position: absolute;
+    bottom: 40px;
+    left: 5%;
+    background: linear-gradient(to bottom, #ffb347, #ff8c00);
+    border: 3px solid #fff;
+    padding: 15px 40px;
+    border-radius: 30px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 140, 0, 0.6);
+    transition: transform 0.2s;
+    z-index: 10;
+    text-decoration: none;
+    display: inline-block;
+}
+.btn-main:hover { transform: scale(1.05); }
+
+/* --- СЕКЦИИ --- */
+.section { padding: 60px 10%; }
+
+.section-title {
+    font-size: 48px;
+    color: #4A2C17;
+    margin-bottom: 10px;
+    font-style: italic;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+}
+
+.subtitle { text-align: center; font-style: italic; margin-bottom: 30px; color: #4A2C17; font-size: 22px; font-weight: bold; }
+
+/* Карточки */
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.card { background: #fff; border: 2px solid #ff8c00; border-radius: 10px; padding: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.card h3 { color: #4A2C17; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; font-size: 20px; }
+.card p { font-size: 16px; line-height: 1.6; color: #4A2C17; font-weight: 500; }
+
+/* Галерея */
+.gallery-grid { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.gallery-item { flex: 1; min-width: 200px; text-align: center; }
+.gallery-item img { width: 100%; height: 250px; object-fit: contain; background: #fff; border: 1px solid #ddd; padding: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+.gallery-item p { margin-top: 10px; color: #4A2C17; font-size: 20px; font-weight: bold; }
+
+/* Хронология */
+.timeline-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.timeline-item { text-align: center; border: 1px solid #ff8c00; padding: 10px; background: #fff; }
+.timeline-item img { width: 100%; height: 200px; object-fit: contain; }
+.timeline-item p { margin-top: 10px; font-size: 20px; color: #4A2C17; font-weight: bold; }
+
+/* Ссылки */
+.links-grid { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+.link-card { text-align: center; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.link-card img { width: 200px; height: 280px; object-fit: contain; margin-bottom: 15px; }
+
+.btn-link {
+    display: inline-block;
+    background: #f5e6c8;
+    padding: 10px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: #4A2C17;
+    font-weight: bold;
+    border: 1px solid #ccc;
+    transition: background 0.3s, transform 0.2s;
+    font-size: 18px;
+}
+.btn-link:hover { background: #e0cba8; transform: scale(1.08); }
+
+/* Форма */
+.letter-section { display: flex; gap: 40px; align-items: center; justify-content: center; flex-wrap: wrap; background: #fff8e7; padding: 40px; border-radius: 20px; }
+.letter-img { max-width: 300px; border-radius: 15px; }
+.letter-form { display: flex; flex-direction: column; gap: 15px; max-width: 400px; width: 100%; }
+.letter-form h3 { text-align: center; font-style: italic; margin-bottom: 10px; color: #4A2C17; font-size: 24px; }
+.letter-form input, .letter-form textarea { background: #f5d5b8; border: none; padding: 15px; border-radius: 20px; font-size: 16px; outline: none; color: #4A2C17; }
+.letter-form textarea { height: 100px; resize: none; }
+.btn-send { background: #cccccc; color: #4A2C17; border: none; padding: 15px; border-radius: 20px; font-size: 18px; font-weight: bold; cursor: pointer; transition: background 0.3s, transform 0.2s; }
+.btn-send:hover { background: #bbb; transform: translateY(-2px) scale(1.03); }
+
+/* Адаптив */
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .timeline-grid { grid-template-columns: repeat(2, 1fr); }
+    .section { padding: 40px 5%; }
+    .hero-title-img { max-width: 300px; }
+    .section-title { justify-content: center; }
+}
+
+/* ===== АНИМАЦИЯ ПОЯВЛЕНИЯ ПРИ СКРОЛЛЕ =====
+   Скрытие включается ТОЛЬКО классом js-ready, который добавляет скрипт.
+   Если скрипт не сработал — всё видно как обычно, картинки не пропадут. */
+
+.js-ready .reveal,
+.js-ready .section {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    will-change: opacity, transform;
+}
+
+.js-ready .reveal.active,
+.js-ready .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.js-ready .reveal.done { transition-delay: 0s; }
+
+/* Задержки каскада */
+.js-ready .cards-grid .reveal:nth-child(1) { transition-delay: 0.1s; }
+.js-ready .cards-grid .reveal:nth-child(2) { transition-delay: 0.2s; }
+.js-ready .cards-grid .reveal:nth-child(3) { transition-delay: 0.3s; }
+.js-ready .cards-grid .reveal:nth-child(4) { transition-delay: 0.4s; }
+
+.js-ready .gallery-grid .reveal:nth-child(1) { transition-delay: 0.1s; }
+.js-ready .gallery-grid .reveal:nth-child(2) { transition-delay: 0.2s; }
+.js-ready .gallery-grid .reveal:nth-child(3) { transition-delay: 0.3s; }
+.js-ready .gallery-grid .reveal:nth-child(4) { transition-delay: 0.4s; }
+
+.js-ready .timeline-grid .reveal:nth-child(1) { transition-delay: 0.1s; }
+.js-ready .timeline-grid .reveal:nth-child(2) { transition-delay: 0.2s; }
+.js-ready .timeline-grid .reveal:nth-child(3) { transition-delay: 0.3s; }
+.js-ready .timeline-grid .reveal:nth-child(4) { transition-delay: 0.4s; }
+.js-ready .timeline-grid .reveal:nth-child(5) { transition-delay: 0.5s; }
+.js-ready .timeline-grid .reveal:nth-child(6) { transition-delay: 0.6s; }
+
+.js-ready .links-grid .reveal:nth-child(1) { transition-delay: 0.1s; }
+.js-ready .links-grid .reveal:nth-child(2) { transition-delay: 0.2s; }
+.js-ready .links-grid .reveal:nth-child(3) { transition-delay: 0.3s; }
+
+/* ===== HOVER-АНИМАЦИИ ===== */
+.card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.card:hover { transform: translateY(-8px) scale(1.03); box-shadow: 0 12px 25px rgba(255,140,0,0.3); }
+
+.gallery-item img { transition: transform 0.4s ease, box-shadow 0.4s ease; }
+.gallery-item:hover img { transform: scale(1.06) rotate(1deg); box-shadow: 0 10px 20px rgba(0,0,0,0.25); }
+
+.timeline-item { transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
+.timeline-item:hover { transform: translateY(-5px); border-color: #ff8c00; box-shadow: 0 8px 18px rgba(255,140,0,0.25); }
+
+.link-card { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+.link-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.18); }
+
+.nav-links a { position: relative; transition: color 0.3s ease; }
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: #ff8c00;
+    transition: width 0.3s ease;
+}
+.nav-links a:hover::after { width: 100%; }
+
+/* Hover для reveal-элементов после появления */
+.js-ready .card.reveal.active:hover { transform: translateY(-8px) scale(1.03); }
+.js-ready .timeline-item.reveal.active:hover { transform: translateY(-5px); }
+.js-ready .link-card.reveal.active:hover { transform: translateY(-10px); }
+</style>
 </head>
 <body>
 
-    <!-- ГЛАВНЫЙ ЭКРАН (Как на фото) -->
+    <!-- ГЛАВНЫЙ ЭКРАН -->
     <section class="hero" style="background-image: url('img/bg-main.jpg');">
         <div class="top-nav">
             <div class="logo-area">
                 <img src="https://em-content.zobj.net/source/microsoft/378/tangerine_1f34a.png" class="emoji-img" style="width: 24px; vertical-align: middle;" alt="🍊"> ЧЕБУРАШКА
             </div>
             <div class="nav-links">
-                <a href="#about">О персонаже</a>
-                <a href="#gallery">Галерея</a>
-                <a href="#timeline">Хронология</a>
-                <a href="#links">Ссылки</a>
+                <a href="#about" data-transition>О персонаже</a>
+                <a href="#gallery" data-transition>Галерея</a>
+                <a href="#timeline" data-transition>Хронология</a>
+                <a href="#links" data-transition>Ссылки</a>
             </div>
         </div>
 
         <div class="hero-text-block">
-            <!-- Картинка с надписью вместо текста -->
             <img src="img/title.png" alt="Чебурашка" class="hero-title-img">
             <p>«Неизвестный науке зверь,<br>которого знает весь мир»</p>
         </div>
 
-        <button class="btn-main" onclick="alert('Поширяли! 🍊')">Пошпирляли</button>
+        <a href="#about" data-transition class="btn-main">Пошпирляли</a>
     </section>
 
     <!-- О ПЕРСОНАЖЕ -->
     <section class="section" id="about">
         <h2 class="section-title">«О персонаже <img src="https://em-content.zobj.net/source/microsoft/378/tangerine_1f34a.png" class="emoji-img" alt="🍊">»</h2>
         <p class="subtitle">Кто такой Чебурашка и откуда он взялся</p>
-        
+
         <div class="cards-grid">
-            <div class="card">
+            <div class="card reveal">
                 <h3><img src="https://em-content.zobj.net/source/microsoft/378/tangerine_1f34a.png" class="emoji-img" alt="🍊"> ПРОИСХОЖДЕНИЕ</h3>
                 <p>Персонаж Эдуарда Успенского (1966 г.). Канонический образ создал художник Леонид Шварцман для мультфильма 1969 года. Был найден в ящике с апельсинами.</p>
             </div>
-            <div class="card">
+            <div class="card reveal">
                 <h3><img src="https://em-content.zobj.net/source/microsoft/378/smiling-face-with-smiling-eyes_1f60a.png" class="emoji-img" alt="😊"> ХАРАКТЕР</h3>
                 <p>Добрый, наивный и очень общительный. Обожает апельсины, легко заводит друзей и искренне верит людям. Символ добра и дружбы.</p>
             </div>
-            <div class="card">
+            <div class="card reveal">
                 <h3><img src="https://em-content.zobj.net/source/microsoft/378/people-holding-hands_1f9d1-200d-1f91d-200d-1f9d1.png" class="emoji-img" alt="👫"> ДРУЗЬЯ</h3>
                 <p>Лучший друг — крокодил Гена. Также дружит с девочкой Галей (с её крысой Лариской). Вместе они строят «Дом дружбы».</p>
             </div>
-            <div class="card">
+            <div class="card reveal">
                 <h3><img src="https://em-content.zobj.net/source/microsoft/378/trophy_1f3c6.png" class="emoji-img" alt="🏆"> НАСЛЕДИЕ</h3>
                 <p>В 2004 году Чебурашка стал талисманом олимпийской сборной России. В 2023 году вышел фильм «Чебурашка», ставший одним из самых кассовых российских фильмов. В 2025 году вышел новый мультсериал о персонаже.</p>
             </div>
@@ -60,21 +290,21 @@
     <section class="section" id="gallery" style="background: #fffbf0;">
         <h2 class="section-title">«Галерея <img src="https://em-content.zobj.net/source/microsoft/378/framed-picture_1f5bc-fe0f.png" class="emoji-img" alt="🖼️">»</h2>
         <p class="subtitle">Визуальная эволюция персонажа</p>
-        
+
         <div class="gallery-grid">
-            <div class="gallery-item">
+            <div class="gallery-item reveal">
                 <img src="img/gallery_1971.jpg" alt="1971">
                 <p>«Чебурашка 1971г»</p>
             </div>
-            <div class="gallery-item">
+            <div class="gallery-item reveal">
                 <img src="img/gallery_classic.jpg" alt="Классический образ">
                 <p>«Классический образ»</p>
             </div>
-            <div class="gallery-item">
+            <div class="gallery-item reveal">
                 <img src="img/gallery_poster_2023.jpg" alt="Постер 2023">
                 <p>«Постер фильма 2023»</p>
             </div>
-            <div class="gallery-item">
+            <div class="gallery-item reveal">
                 <img src="img/gallery_2025.jpg" alt="2025">
                 <p>«Чебурашка 2025г»</p>
             </div>
@@ -85,29 +315,29 @@
     <section class="section" id="timeline">
         <h2 class="section-title">«Хронология <img src="https://em-content.zobj.net/source/microsoft/378/spiral-calendar_1f5d3-fe0f.png" class="emoji-img" alt="📅">»</h2>
         <p class="subtitle">Ключевые события в истории персонажа</p>
-        
+
         <div class="timeline-grid">
-            <div class="timeline-item">
+            <div class="timeline-item reveal">
                 <img src="img/timeline_book.jpg" alt="Книга 1966">
                 <p>Книга 1966г</p>
             </div>
-            <div class="timeline-item">
+            <div class="timeline-item reveal">
                 <img src="img/timeline_1969.jpg" alt="М/ф 1969">
                 <p>М/ф 1969г</p>
             </div>
-            <div class="timeline-item">
+            <div class="timeline-item reveal">
                 <img src="img/timeline_1971.jpg" alt="М/ф 1971">
                 <p>М/ф 1971г</p>
             </div>
-            <div class="timeline-item">
+            <div class="timeline-item reveal">
                 <img src="img/timeline_2004.jpg" alt="Талисман 2004">
                 <p>талисман Чебурашка 2004г</p>
             </div>
-            <div class="timeline-item">
+            <div class="timeline-item reveal">
                 <img src="img/timeline_2023.jpg" alt="Фильм 2023">
                 <p>Фильм 2023</p>
             </div>
-            <div class="timeline-item">
+            <div class="timeline-item reveal">
                 <img src="img/timeline_2025.jpg" alt="Фильм 2025">
                 <p>Фильм 2025</p>
             </div>
@@ -118,24 +348,19 @@
     <section class="section" id="links" style="background: #fffbf0;">
         <h2 class="section-title">«Ссылки <img src="https://em-content.zobj.net/source/microsoft/378/link_1f517.png" class="emoji-img" alt="🔗">»</h2>
         <p class="subtitle">Где смотреть и читать</p>
-        
+
         <div class="links-grid">
-            <!-- Ссылка на книгу (сразу на чтение) -->
-            <div class="link-card">
+            <div class="link-card reveal">
                 <img src="img/link_book.jpg" alt="Книга">
                 <br>
                 <a href="https://www.litres.ru/book/eduard-uspenskiy/krokodil-gena-i-ego-druzya-skazochnye-povesti-37680913/chitat-onlayn/" target="_blank" class="btn-link">Читать</a>
             </div>
-            
-            <!-- Ссылка на классический мультфильм «Крокодил Гена» (1969) -->
-            <div class="link-card">
+            <div class="link-card reveal">
                 <img src="img/link_mult1.jpg" alt="Мультфильм 1">
                 <br>
                 <a href="https://hd.kinopoisk.ru/film/499a911869a23b27872c8e91c79fd0e8" target="_blank" class="btn-link">Смотреть</a>
             </div>
-            
-            <!-- Ссылка на фильм «Чебурашка 2» (2025) -->
-            <div class="link-card">
+            <div class="link-card reveal">
                 <img src="img/link_mult2.jpg" alt="Чебурашка 2">
                 <br>
                 <a href="https://www.kinopoisk.ru/film/5379012/" target="_blank" class="btn-link">Смотреть</a>
@@ -145,12 +370,11 @@
 
     <!-- ФОРМА ПИСЬМА -->
     <section class="section" id="letter">
-        <div class="letter-section">
+        <div class="letter-section reveal">
             <div class="letter-left">
                 <img src="img/letter_img.jpg" alt="Чебурашка с письмом" class="letter-img">
                 <h3 style="text-align: center; margin-top: 15px;">Чебурашка ждет ваших писем!</h3>
             </div>
-            
             <form class="letter-form" onsubmit="event.preventDefault(); alert('Письмо отправлено! Чебурашка обязательно прочитает его. 🍊'); this.reset();">
                 <h3>ТЕЛЕГРАММА ДЛЯ ЧЕБУРАШКИ</h3>
                 <label>Кому: Чебурашка</label>
@@ -164,5 +388,88 @@
         </div>
     </section>
 
+<script>
+// ================== СКРИПТ ==================
+document.addEventListener('DOMContentLoaded', function () {
+
+    // ===== ВУАЛЬ ДЛЯ ПЕРЕХОДА =====
+    // Создаётся прямо здесь, стили заданы в JS — сломать её нечем
+    const overlay = document.createElement('div');
+    overlay.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;'
+        + 'background:linear-gradient(to bottom,#ffb347,#ff8c00);'
+        + 'opacity:0;pointer-events:none;z-index:99999;transition:opacity 0.4s ease;';
+    document.body.appendChild(overlay);
+
+    const showVeil = function () {
+        overlay.style.pointerEvents = 'all';
+        overlay.style.opacity = '1';
+    };
+    const hideVeil = function () {
+        overlay.style.opacity = '0';
+        setTimeout(function () { overlay.style.pointerEvents = 'none'; }, 450);
+    };
+
+    // ===== ПЕРЕХОД ПО КНОПКЕ И МЕНЮ =====
+    document.querySelectorAll('a[data-transition]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const target = document.querySelector(link.getAttribute('href'));
+            if (!target) return;
+
+            // 1. Плавно накрываем экран вуалью
+            showVeil();
+
+            // 2. Когда экран полностью закрыт — мгновенно переносимся к секции
+            setTimeout(function () {
+                const targetY = target.getBoundingClientRect().top + window.pageYOffset - 20;
+                window.scrollTo(0, targetY);
+
+                // Секция и её карточки сразу активны
+                target.classList.add('visible');
+                target.querySelectorAll('.reveal').forEach(function (el) {
+                    el.classList.add('active');
+                });
+
+                // 3. Вуаль растворяется, открывая новую секцию
+                hideVeil();
+            }, 450);
+        });
+    });
+
+    // ===== АНИМАЦИЯ ПОЯВЛЕНИЯ ПРИ ПРОКРУТКЕ =====
+    if ('IntersectionObserver' in window) {
+        document.documentElement.classList.add('js-ready');
+
+        const sections = document.querySelectorAll('.section');
+        const reveals = document.querySelectorAll('.reveal');
+
+        const sectionObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    sectionObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        sections.forEach(function (s) { sectionObserver.observe(s); });
+
+        const revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    el.classList.add('active');
+                    el.addEventListener('transitionend', function handler() {
+                        el.classList.add('done');
+                        el.removeEventListener('transitionend', handler);
+                    });
+                    revealObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        reveals.forEach(function (r) { revealObserver.observe(r); });
+    }
+});
+</script>
 </body>
 </html>
